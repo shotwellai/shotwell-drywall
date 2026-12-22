@@ -3,55 +3,178 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f1">
+  <meta name="theme-color" content="#f8f7f3">
   <title>Shotwell Drywall — Robotic drywall finishing</title>
-  <meta name="description" content="See the Shotwell Drywall robot concept apply mesh tape to a vertical drywall joint.">
+  <meta name="description" content="Meet SD–01, a drywall taping robot in development for commercial crews. Explore the tape head, see a vertical pass and talk with Shotwell Drywall about your project.">
   <link rel="canonical" href="https://shotwelldrywall.com/">
-  <meta property="og:title" content="Shotwell Drywall">
-  <meta property="og:description" content="Robotic drywall finishing. See the taping head in motion.">
-  <meta property="og:image" content="https://shotwelldrywall.com/media/share.jpg">
+  <meta property="og:title" content="Shotwell Drywall — Robotic drywall finishing">
+  <meta property="og:description" content="See how SD–01 applies mesh tape along a vertical drywall joint.">
+  <meta property="og:url" content="https://shotwelldrywall.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://shotwelldrywall.com/media/site.jpg">
+  <meta property="og:image:alt" content="A Shotwell drywall robot reaching up to a vertical seam">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./media/overview.jpg" as="image">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./film.js"></script>
+  <link rel="preload" href="./media/wall.jpg" as="image">
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script defer src="./film.js?v=2"></script>
 </head>
-<body>
+<body id="top">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18m-9-9v18"/></symbol>
+  </svg>
+  <a class="skip" href="#robot">Skip to product details</a>
   <header>
-    <div class="brand"><img src="./mark.svg" width="36" height="36" alt="">Shotwell Drywall</div>
-    <span class="status mono">In development</span>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="./mark.svg" alt="" width="36" height="36">Shotwell Drywall</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#robot">The robot</a>
+        <a href="#workflow">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#contact" class="btn dark">Get in touch <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button id="menu" hidden aria-label="Menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
   <main>
-    <section class="intro">
-      <h1>Robotic <br>drywall <br>finishing<span>.</span></h1>
-      <p>Watch the robot lay mesh tape along a drywall joint in one continuous pass.</p>
-    </section>
-    <figure>
-      <div class="screen">
-        <video muted playsinline loop preload="metadata" controls width="1440" height="810"
-               poster="./media/overview.jpg" aria-label="Concept animation of the Shotwell Drywall robot" aria-describedby="description">
-          <source src="./media/shotwell-drywall.mp4" type="video/mp4">
-          <a href="./media/shotwell-drywall.mp4">Play the animation</a>
-        </video>
-      </div>
-      <figcaption>
-        <span class="mono">SD–01 <span class="slash">/</span> Concept animation</span>
+    <section class="hero" aria-labelledby="title">
+      <video width="1536" height="864" playsinline muted loop controls preload="none"
+             poster="./media/wall.jpg" aria-label="SD–01 taping animation" aria-describedby="pass">
+        <source src="./media/taping.mp4" type="video/mp4">
+        <a href="./media/taping.mp4">Play the animation</a>
+      </video>
+      <p class="sr" id="pass">The wheeled base stays still while the mast lowers and the arm guides a roll of mesh tape down a drywall seam. The roller presses the mesh flat against the board.</p>
+      <div class="wrap overlay">
+        <div class="hero-copy">
+          <div class="label">SD–01 &nbsp;/&nbsp; In development</div>
+          <h1 id="title">Robotic drywall<br>finishing<span>.</span></h1>
+          <p>We’re building SD–01 to lay mesh tape in one continuous pass down a vertical drywall joint.</p>
+          <a href="#robot" class="btn orange">Explore SD–01 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
         <div class="transport" hidden>
           <button id="play" aria-label="Play animation">
-            <svg viewBox="0 0 24 24" class="play" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
-            <svg viewBox="0 0 24 24" class="pause" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="play" d="M6 3 21 12 6 21Z"/></svg>
           </button>
-          <button id="expand" aria-label="Full screen">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/></svg>
-          </button>
+          <div class="meter" aria-hidden="true"><div></div></div>
+          <span class="mono">Product animation</span>
+          <button id="expand" aria-label="View animation fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
         </div>
-      </figcaption>
-      <p id="description" class="sr">A wheeled robot lowers a telescoping mast and bends its arm to keep a roller against a vertical seam. A close-up shows a roll feeding mesh onto the wall. The view pulls back as the roller moves down.</p>
-    </figure>
-    <nav aria-label="Animation chapters" hidden>
-      <button data-time="0"><span class="mono">01</span>Full machine</button>
-      <button data-time="3.5"><span class="mono">02</span>Tape head</button>
-      <button data-time="6.25"><span class="mono">03</span>Arm motion</button>
-    </nav>
+      </div>
+    </section>
+
+    <section id="robot" class="wrap block">
+      <div class="label">The robot</div>
+      <div class="intro">
+        <h2>Inside <b>SD–01</b><span>.</span></h2>
+        <p>On a long run of wall, a finisher repeats the same overhead reach at every seam. SD–01 combines a taping head, a lifting arm and a mobile base to take on that motion.</p>
+      </div>
+      <div class="components">
+        <div class="views">
+          <figure><img src="./media/detail.webp" width="1280" height="720" loading="lazy" alt="Side view of the tape roll, brake and contact roller at the wall"></figure>
+          <figure hidden><img src="./media/arm.webp" width="1280" height="720" loading="lazy" alt="Articulated arm reaching from the mast to the drywall"></figure>
+          <figure hidden><img src="./media/wheel.webp" width="1280" height="720" loading="lazy" alt="Four-wheel platform with controls on the deck"></figure>
+        </div>
+        <div class="parts">
+          <details open>
+            <summary><span class="mono">01</span>Taping head<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>A roller presses the mesh onto the board as the roll unwinds. A small brake keeps the spool from feeding extra tape when the arm slows down.</p>
+          </details>
+          <details>
+            <summary><span class="mono">02</span>Arm and mast<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>The mast gives the head its vertical travel. As the mast lowers, the arm changes angle to keep the roller against the wall and the tape in line with the joint.</p>
+          </details>
+          <details>
+            <summary><span class="mono">03</span>Mobile base<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>The base stays parked during each pass. Once the crew checks the tape, they can reposition the platform for the next joint along the wall.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="block">
+      <div class="wrap">
+        <div class="label">How it works</div>
+        <h2>One seam at a time<span>.</span></h2>
+        <ol>
+          <li>
+            <svg class="drawing" viewBox="0 0 180 120" aria-hidden="true">
+              <path d="M30 108V12h120v96H30Zm60-96v96M37 19v3m0 21v3m0 22v3m0 21v3m106-76v3m0 21v3m0 22v3m0 21v3"/>
+              <path class="hot" d="M90 5v110" stroke-dasharray="5 4"/>
+              <path class="hot" d="M54 60h25m-8-8 8 8-8 8m55-8h-25m8-8-8 8 8 8"/>
+            </svg>
+            <div class="mono">01 &nbsp; / &nbsp; Setup</div>
+            <h3>Line up the joint.</h3>
+            <p>The crew checks the specified tape and compound, chooses a clear section of wall and lines up the roller at the top of the joint.</p>
+          </li>
+          <li>
+            <svg class="drawing" viewBox="0 0 180 120" aria-hidden="true">
+              <path d="M47 7v106m6-106v106m12-41h21l11-7h15l7 4h26v18h-26l-7 4H97l-11-6H65zM119 56a27 27 0 0 0-43 9m0 26a27 27 0 0 0 43 9M80 72a14 14 0 1 0 0 13"/>
+              <circle cx="104" cy="78" r="4"/><circle cx="67" cy="78" r="3"/>
+              <path class="hot" d="M56 7v71m73-58v31m-8-8 8 8 8-8"/>
+            </svg>
+            <div class="mono">02 &nbsp; / &nbsp; Taping</div>
+            <h3>Roll down the seam.</h3>
+            <p>With the base stationary, the arm guides the head down the board. The goal is a single straight run of mesh with even contact from end to end.</p>
+          </li>
+          <li>
+            <svg class="drawing" viewBox="0 0 180 120" aria-hidden="true">
+              <defs><pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h6v6"/></pattern></defs>
+              <path d="M30 108V12h120v96H30Zm60-96v96M37 19v3m0 21v3m0 22v3m0 21v3m106-76v3m0 70v3"/>
+              <rect x="78" y="12" width="24" height="96" fill="url(#grid)"/>
+              <circle cx="125" cy="60" r="23" fill="#1b1d1d"/><path d="m142 77 18 18"/>
+              <path class="hot" d="m113 60 8 8 15-17"/>
+            </svg>
+            <div class="mono">03 &nbsp; / &nbsp; Inspection</div>
+            <h3>Check the tape.</h3>
+            <p>A finisher checks the mesh for lifted edges, wrinkles or gaps before applying compound. The crew handles corners, openings and the final finish.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap block questions">
+      <div>
+        <div class="label">FAQ</div>
+        <h2>On the job<span>.</span></h2>
+      </div>
+      <div>
+        <details open>
+          <summary>Which projects are a good fit?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>We’re interested in commercial interiors with long, straight walls, repeated vertical joints and clear floor space alongside the board. A typical wall elevation and a photo of the floor access help us understand the job.</p>
+        </details>
+        <details>
+          <summary>Does it apply joint compound too?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>The pass shown here applies mesh tape only. We’re exploring a separate head for joint compound. Coating, sanding and final inspection remain part of the crew’s scope.</p>
+        </details>
+        <details>
+          <summary>What if the plans call for paper tape?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Our first head uses self-adhesive fiberglass mesh. If your project specifies paper tape, flag that in your inquiry. We’ll want to understand the assembly and finish requirements before discussing a trial.</p>
+        </details>
+        <details>
+          <summary>How would you evaluate a trial?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>We’d start with a mock-up using your board and approved materials. We’d check how far the tape drifts from the joint, mark any areas that need a touch-up and time the whole cycle, including setup and repositioning.</p>
+        </details>
+        <details>
+          <summary>Is SD–01 available today?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>SD–01 is in development. We’ve 3D printed the taping head components. The animation shows how we intend to integrate the head with the arm, mast and mobile base. We’re talking with contractors about what to test on a mock-up wall.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <div class="wrap">
+        <div class="label">Get in touch</div>
+        <h2>Tell us about<br>your project<span>.</span></h2>
+        <p>What does a typical wall look like on your job? Send us the wall height, tape specification and the part of the job that takes your crew the most time.</p>
+        <a class="btn orange" href="mailto:ali.abid@shotwelldrywall.com">ali.abid@shotwelldrywall.com <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
   </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="./mark.svg" alt="" width="36" height="36">Shotwell Drywall</a>
+    <span>© 2026 Shotwell Drywall</span>
+    <a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
 </body>
 </html>

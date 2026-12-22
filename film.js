@@ -1,71 +1,92 @@
-const movie = document.querySelector("video");
+const video = document.querySelector("video");
 const play = document.querySelector("#play");
 const expand = document.querySelector("#expand");
-const chapters = [...document.querySelectorAll("nav button")];
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const nav = document.querySelector("nav");
 const transport = document.querySelector(".transport");
-const starts = chapters.map(button => Number(button.dataset.time));
-let frame, current = -1;
-function draw() {
-  const time = movie.currentTime;
-  const index = time < starts[1] ? 0 : time < starts[2] ? 1 : 2;
-  if (current !== index) {
-    chapters[current]?.removeAttribute("aria-current");
-    chapters[index].setAttribute("aria-current", "true");
-    current = index;
-  }
-  const end = starts[index + 1] ?? (movie.duration || 9);
-  chapters[index].style.setProperty("--progress", Math.min(1, Math.max(0, (time - starts[index]) / (end - starts[index]))));
+const meter = document.querySelector(".meter div");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const menu = document.querySelector("#menu");
+const nav = document.querySelector("nav");
+
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("open", open);
 }
-function step() {
-  draw();
-  if (!movie.paused) frame = requestAnimationFrame(step);
+menu.hidden = false;
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener("focusin", event => {
+  if (!event.target.closest("header")) setMenu(false);
+});
+matchMedia("(max-width:760px)").addEventListener("change", () => setMenu(false));
+
+const parts = [...document.querySelectorAll(".parts details")];
+const views = [...document.querySelectorAll(".views figure")];
+parts.forEach((part, i) => {
+  part.querySelector("summary").addEventListener("click", event => {
+    event.preventDefault();
+    parts.forEach((item, j) => {
+      item.open = j === i;
+      views[j].hidden = j !== i;
+    });
+  });
+});
+
+let frame;
+function draw() {
+  meter.style.transform = 'scaleX(' + (video.currentTime / video.duration || 0) + ')';
+  if (!video.paused) frame = requestAnimationFrame(draw);
 }
 function update() {
   cancelAnimationFrame(frame);
-  play.classList.toggle("playing", !movie.paused);
-  play.setAttribute("aria-label", movie.paused ? "Play animation" : "Pause animation");
-  step();
+  play.classList.toggle("playing", !video.paused);
+  play.setAttribute("aria-label", video.paused ? "Play animation" : "Pause animation");
+  draw();
 }
 function start() {
-  movie.play().catch(update);
+  video.play().catch(update);
 }
 function toggle() {
-  if (movie.paused) start();
-  else movie.pause();
+  if (video.paused) start();
+  else { video.pause(); update(); }
 }
-function fallback() {
-  movie.controls = true;
-  transport.hidden = true;
-  nav.hidden = true;
-}
-if (movie.canPlayType("video/mp4")) {
-  movie.controls = false;
-  movie.muted = true;
+
+if (video.canPlayType("video/mp4")) {
+  video.controls = false;
+  video.muted = true;
   transport.hidden = false;
-  nav.hidden = false;
-  movie.addEventListener("play", update);
-  movie.addEventListener("pause", update);
-  movie.addEventListener("seeked", draw);
-  movie.addEventListener("click", () => { if (!movie.controls) toggle(); });
-  movie.addEventListener("error", fallback);
+  video.addEventListener("play", update);
+  video.addEventListener("pause", update);
+  video.addEventListener("seeked", update);
+  video.addEventListener("error", () => {
+    transport.hidden = true;
+    video.controls = true;
+  });
   play.addEventListener("click", toggle);
-  chapters.forEach((button, i) => button.addEventListener("click", () => {
-    movie.currentTime = starts[i] + 0.001;
-    start();
-  }));
-  if (!movie.requestFullscreen && !movie.webkitEnterFullscreen) expand.hidden = true;
+  if (!video.requestFullscreen && !video.webkitEnterFullscreen) expand.hidden = true;
   expand.addEventListener("click", async () => {
+    if (video.readyState === 0) start();
     try {
-      if (movie.requestFullscreen) await movie.requestFullscreen();
-      else movie.webkitEnterFullscreen();
-    } catch { movie.controls = true; }
+      if (video.requestFullscreen) await video.requestFullscreen();
+      else video.webkitEnterFullscreen();
+    } catch {
+      if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else window.location.assign(video.currentSrc || video.querySelector("source").src);
+    }
   });
   document.addEventListener("fullscreenchange", () => {
-    movie.controls = document.fullscreenElement === movie;
+    video.controls = document.fullscreenElement === video;
   });
-  motion.addEventListener("change", () => { if (motion.matches) movie.pause(); });
+  motion.addEventListener("change", () => {
+    if (motion.matches) video.pause();
+  });
   update();
   if (!motion.matches && !navigator.connection?.saveData) start();
 }
