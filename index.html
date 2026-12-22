@@ -3,18 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
   <title>Shotwell Drywall — Robotic drywall finishing</title>
-  <meta name="description" content="Shotwell Drywall is developing a robot for drywall taping and finishing.">
+  <meta name="description" content="See the Shotwell Drywall robot concept apply mesh tape to a vertical drywall joint.">
   <link rel="canonical" href="https://shotwelldrywall.com/">
+  <meta property="og:title" content="Shotwell Drywall">
+  <meta property="og:description" content="Robotic drywall finishing. See the taping head in motion.">
+  <meta property="og:image" content="https://shotwelldrywall.com/media/share.jpg">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./media/overview.jpg" as="image">
   <link rel="stylesheet" href="./styles.css">
+  <script defer src="./film.js"></script>
 </head>
 <body>
+  <header>
+    <div class="brand"><img src="./mark.svg" width="36" height="36" alt="">Shotwell Drywall</div>
+    <span class="status mono">In development</span>
+  </header>
   <main>
-    <img src="./mark.svg" alt="" width="64" height="64">
-    <h1>Shotwell Drywall</h1>
-    <p>Robotic drywall finishing</p>
-    <span>Coming soon</span>
+    <section class="intro">
+      <h1>Robotic <br>drywall <br>finishing<span>.</span></h1>
+      <p>Watch the robot lay mesh tape along a drywall joint in one continuous pass.</p>
+    </section>
+    <figure>
+      <div class="screen">
+        <video muted playsinline loop preload="metadata" controls width="1440" height="810"
+               poster="./media/overview.jpg" aria-label="Concept animation of the Shotwell Drywall robot" aria-describedby="description">
+          <source src="./media/shotwell-drywall.mp4" type="video/mp4">
+          <a href="./media/shotwell-drywall.mp4">Play the animation</a>
+        </video>
+      </div>
+      <figcaption>
+        <span class="mono">SD–01 <span class="slash">/</span> Concept animation</span>
+        <div class="transport" hidden>
+          <button id="play" aria-label="Play animation">
+            <svg viewBox="0 0 24 24" class="play" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+            <svg viewBox="0 0 24 24" class="pause" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <button id="expand" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/></svg>
+          </button>
+        </div>
+      </figcaption>
+      <p id="description" class="sr">A wheeled robot lowers a telescoping mast and bends its arm to keep a roller against a vertical seam. A close-up shows a roll feeding mesh onto the wall. The view pulls back as the roller moves down.</p>
+    </figure>
+    <nav aria-label="Animation chapters" hidden>
+      <button data-time="0"><span class="mono">01</span>Full machine</button>
+      <button data-time="3.5"><span class="mono">02</span>Tape head</button>
+      <button data-time="6.25"><span class="mono">03</span>Arm motion</button>
+    </nav>
   </main>
 </body>
 </html>
