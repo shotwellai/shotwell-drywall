@@ -1,92 +1,48 @@
 const video = document.querySelector("video");
 const play = document.querySelector("#play");
-const expand = document.querySelector("#expand");
-const transport = document.querySelector(".transport");
-const meter = document.querySelector(".meter div");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const menu = document.querySelector("#menu");
-const nav = document.querySelector("nav");
 
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  nav.classList.toggle("open", open);
-}
-menu.hidden = false;
-menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-document.addEventListener("click", event => {
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && nav.classList.contains("open")) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener("focusin", event => {
-  if (!event.target.closest("header")) setMenu(false);
-});
-matchMedia("(max-width:760px)").addEventListener("change", () => setMenu(false));
-
-const parts = [...document.querySelectorAll(".parts details")];
-const views = [...document.querySelectorAll(".views figure")];
-parts.forEach((part, i) => {
-  part.querySelector("summary").addEventListener("click", event => {
-    event.preventDefault();
-    parts.forEach((item, j) => {
-      item.open = j === i;
-      views[j].hidden = j !== i;
-    });
-  });
-});
-
-let frame;
-function draw() {
-  meter.style.transform = 'scaleX(' + (video.currentTime / video.duration || 0) + ')';
-  if (!video.paused) frame = requestAnimationFrame(draw);
-}
 function update() {
-  cancelAnimationFrame(frame);
   play.classList.toggle("playing", !video.paused);
-  play.setAttribute("aria-label", video.paused ? "Play animation" : "Pause animation");
-  draw();
+  play.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
 }
 function start() {
   video.play().catch(update);
 }
 function toggle() {
   if (video.paused) start();
-  else { video.pause(); update(); }
+  else video.pause();
+  update();
 }
-
 if (video.canPlayType("video/mp4")) {
-  video.controls = false;
   video.muted = true;
-  transport.hidden = false;
+  play.hidden = false;
   video.addEventListener("play", update);
   video.addEventListener("pause", update);
-  video.addEventListener("seeked", update);
-  video.addEventListener("error", () => {
-    transport.hidden = true;
-    video.controls = true;
-  });
+  video.addEventListener("click", toggle);
+  video.addEventListener("error", () => { play.hidden = true; });
   play.addEventListener("click", toggle);
-  if (!video.requestFullscreen && !video.webkitEnterFullscreen) expand.hidden = true;
-  expand.addEventListener("click", async () => {
-    if (video.readyState === 0) start();
-    try {
-      if (video.requestFullscreen) await video.requestFullscreen();
-      else video.webkitEnterFullscreen();
-    } catch {
-      if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-      else window.location.assign(video.currentSrc || video.querySelector("source").src);
-    }
-  });
-  document.addEventListener("fullscreenchange", () => {
-    video.controls = document.fullscreenElement === video;
-  });
   motion.addEventListener("change", () => {
     if (motion.matches) video.pause();
   });
-  update();
   if (!motion.matches && !navigator.connection?.saveData) start();
 }
+
+const estimate = document.querySelector("#estimate");
+const inputs = [...estimate.querySelectorAll("input")];
+const result = estimate.querySelector("output");
+const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:2, minimumFractionDigits:2});
+const hours = new Intl.NumberFormat("en-US", {maximumFractionDigits:2});
+function calculate() {
+  if (!inputs.every(field => field.validity.valid)) {
+    result.textContent = "Check the three inputs above.";
+    return;
+  }
+  const [count, minutes, rate] = inputs.map(field => field.valueAsNumber);
+  const total = count * minutes / 60;
+  const time = total > 0 && total < 0.01 ? "<0.01" : hours.format(total);
+  result.textContent = time + (time === "1" ? " hour" : " hours") + "   /   " + dollars.format(total * rate).replace(/\.00$/, "");
+}
+estimate.hidden = false;
+estimate.addEventListener("input", calculate);
+calculate();
