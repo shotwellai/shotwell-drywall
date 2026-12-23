@@ -1,65 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke-linejoin="round">
-  <title>Shotwell robot rolling tape down a straight joint</title>
+  <title>Shotwell robot applying tape to a vertical joint</title>
   <defs>
-    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
-      <path d="M0 5 5 0" stroke="#9b9f99"/>
+    <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 5 0" stroke="#a9afa8"/>
     </pattern>
-    <g id="wheel" transform="matrix(1 .4 0 1 0 0)" stroke="#e9eae2" stroke-width="1.5">
-      <path d="M-8-10l9-7c16-9 27 9 16 22l-10 8" fill="#303431"/>
-      <circle r="13" fill="#1b1d1d"/><circle r="8" fill="#414642"/><circle r="3" fill="#d3d4cd"/>
+    <path id="screws" d="M0 7v145" stroke="#9ba19a" stroke-width="1.8" stroke-dasharray="2 13"/>
+    <!-- Both axles run parallel to the wall. The tires have a common side plane. -->
+    <g id="tire" stroke="#e3e5df" stroke-width="1.6">
+      <path d="M-5.94-14.86l9.6-3.84C9.92-21.2 17.66-16.58 20.94-8.38S21.80 8.52 15.54 11.02l-9.6 3.84Z" fill="#313633"/>
+      <g transform="matrix(.8 .18 0 .954 0 0)">
+        <circle r="16" fill="#191c1b"/>
+        <circle r="10" fill="#414744"/>
+        <circle r="5" fill="#202322"/>
+        <circle r="2.5" fill="#ff713c" stroke="none"/>
+      </g>
     </g>
-    <g id="bearing">
-      <circle r="10" fill="#1b1d1d" stroke="#f5f4ec" stroke-width="2"/>
-      <circle r="6.5" stroke="#ff713c" stroke-width="2"/>
-      <circle r="2" fill="#f5f4ec"/>
+    <g id="pivot" transform="matrix(.94 .11 0 1 0 0)">
+      <circle r="11.5" fill="#1b1d1d" stroke="#f2f1ea" stroke-width="2"/>
+      <circle r="8" stroke="#ff713c" stroke-width="2.8"/>
+      <circle r="3" fill="#ecede7" stroke="none"/>
     </g>
-    <path id="screws" d="M0 6v144" stroke="#8c918c" stroke-width="1.8" stroke-dasharray="2 14"/>
   </defs>
-  <path d="M15 220 187 151M22 188l120 48M116 176l148 59M175 106l158 63M185 235l161-64M148 129l177 71" stroke="#666c68" stroke-dasharray="9 5 2 5"/>
-  <!-- Two sheets and a continuous joint -->
-  <g transform="matrix(1 -.4 0 1 54 52)" stroke="#dedfd8" stroke-width="1.6">
-    <path d="M0 0h106v154H0z" fill="#2b2e2c"/>
-    <path d="M53 0v154M0 148h106M0 0l-8-6v154l8 6z" fill="url(#hatch)"/>
-    <path d="M0 0l-8-6H98l8 6Z" fill="#9ca29b"/>
-    <use href="#screws" x="6"/><use href="#screws" x="48"/><use href="#screws" x="58"/><use href="#screws" x="100"/>
-    <path d="M53 4v51" stroke="#ff713c" stroke-width="6"/>
-    <path d="M53 72v71" stroke="#ff713c" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Ground plane and contact shadow -->
+  <g stroke="#656b67" stroke-dasharray="8 5 2 5">
+    <path d="M20 220.4 220 140.4M106 186l220 49.5M46 210l121 27.2M166 162l172 38.7M119 237l214-85.6M212 238l118-47.2"/>
   </g>
-  <path d="M26 51v158M16 65l10-10 10 10m-20 130 10 10 10-10" stroke="#90958e" stroke-width="1.3"/>
-  <path d="M82 107v46m-8-9 8 9 8-9" stroke="#ff713c" stroke-width="3"/>
-  <!-- Wheeled chassis, bumper and vents -->
-  <g stroke="#eeeee7" stroke-width="1.7">
-    <path d="M145 164l61-24.4 85 34-61 24.4z" fill="#444944"/>
-    <path d="M145 164v17l85 34 61-24.4v-17l-61 24.4z" fill="#262926"/>
-    <path d="M145 169l85 34 61-24.4" stroke="#ff713c" stroke-width="3"/>
-    <path d="M230 198v17m10-13v7m5-9v7m5-9v7m5-9v7" stroke="#a6ada6"/>
-    <use href="#wheel" x="268" y="201"/><use href="#wheel" x="161" y="184"/><use href="#wheel" x="213" y="205"/>
-    <path d="M175 164l37-15 42 17-37 15z" fill="#333734"/>
-    <path d="M188 126v37l29 11.6 23-9.2v-37l-29-11.6z" fill="#363a37"/>
-    <path d="M188 126l29 11.6 23-9.2M217 138v36M194 153l16 6m-16-11 16 6" stroke="#aeb5ae"/>
-    <path d="M185 119l26-10.4 32 12.8v6l-26 10.4-32-12.8z" fill="#202320"/>
-    <path d="M185 119l32 12.8 26-10.4" stroke="#ff713c" stroke-width="3"/>
-    <path d="M200 79v40l15 6 12-4.8v-40l-15-6z" fill="#3f433f"/>
-    <path d="M215 84v41m-9-44v40m15-37v38" stroke="#999f99"/>
-    <path d="M196 76l17-7 18 7v7l-17 7-18-7z" fill="#1b1d1d"/>
-    <!-- Shoulder, elbow, wrist and tape spool -->
-    <path d="M205 78l-36-42 13-10 39 45Z" fill="#484c48"/>
-    <path d="M210 73l-35-41" stroke="#989e96"/>
-    <path d="M182 37l-43 42-12-12 43-41Z" fill="#373b38"/>
-    <path d="M168 38l-29 28m9-5 19-18" stroke="#a6ada6"/>
-    <use href="#bearing" x="214" y="74"/><use href="#bearing" x="176" y="31"/>
-    <path d="M106 79l24-15 8 12-26 15z" fill="#303530"/>
-    <use href="#bearing" transform="translate(133 71) scale(.78)"/>
-    <path d="M109 92v-9l12-19" stroke="#ff713c" stroke-width="3.4"/>
-    <circle cx="121" cy="61" r="8" fill="#1b1d1d"/><circle cx="121" cy="61" r="4"/>
-    <rect x="105" y="80" width="8" height="14" rx="3" fill="#d7d9d3"/>
+  <path d="M137 210l73-29 105 24-74 29z" fill="#101211"/>
+  <!-- Drywall, cut edge, and applied tape -->
+  <g transform="matrix(1 -.4 0 1 46 57)" stroke="#e2e4de" stroke-width="1.8">
+    <path d="M0 0h120v153H0z" fill="#2c302e"/>
+    <path d="M0 0l-9-5.625v153L0 153z" fill="url(#cut)"/>
+    <path d="M0 0l-9-5.625h120L120 0Z" fill="#969d96"/>
+    <path d="M60 0v153M0 148h120" stroke="#848c85" stroke-width="1.2"/>
+    <use href="#screws" x="6"/><use href="#screws" x="54"/>
+    <use href="#screws" x="66"/><use href="#screws" x="114"/>
+    <path d="M60 3v44" stroke="#ff713c" stroke-width="6.5"/>
+    <path d="M60 53v91" stroke="#ff713c" stroke-dasharray="7 5" stroke-width="2.5"/>
   </g>
-  <path d="M239 161C275 129 234 79 222 65M191 39Q182 8 160 27l-33 31" stroke="#c1c6bf" stroke-width="1.6"/>
-  <!-- Compound pail -->
-  <g stroke="#c7ccc6" stroke-width="1.6">
-    <path d="M282 126l3 26c2 8 33 8 35 0l3-26" fill="#292d2a"/>
-    <ellipse cx="302.5" cy="126" rx="20.5" ry="7" fill="#363a37"/>
-    <ellipse cx="302.5" cy="126" rx="16" ry="4"/>
-    <path d="M283 131c4 8 35 8 39 0m-37 8c1 22 28 26 31-2"/>
+  <path d="M82 100v46m-9-10 9 10 9-10" stroke="#ff713c" stroke-width="3.5"/>
+  <!-- Rear tire sits behind the chassis. -->
+  <use href="#tire" x="279" y="199.5"/>
+  <g stroke="#ebede5" stroke-width="1.9">
+    <path d="M171 184v16l78 17.55 50-20V181Z" fill="#292e2b"/>
+    <path d="M249 201v16.55m7-10 33-13.2m-33 18 33-13.2" stroke="#999f98" stroke-width="1.4"/>
+    <path d="M169 181l52-20.8 80 18-52 20.8Z" fill="#494f4a"/>
+    <path d="M169 181v6.5l80 18 52-20.8v-6.5L249 199Z" fill="#242725"/>
+    <path d="M170 184l79 17.8 51-20.4" stroke="#ff713c" stroke-width="3.5"/>
+    <path d="M203 198l17 3.825" stroke="#cfd3cc" stroke-dasharray="2 3" stroke-width="7"/>
+    <use href="#tire" x="184" y="206"/><use href="#tire" x="236" y="217.7"/>
+    <!-- Plinth and telescoping mast -->
+    <path d="M203 178l26-10.4 38 8.55v5l-26 10.4-38-8.55Z" fill="#272b29"/>
+    <path d="M203 178l38 8.55 26-10.4" stroke="#9ea69f"/>
+    <path d="M212 139v37l28 6.3 18-7.2v-37Z" fill="#424842"/>
+    <path d="M240 142v40l18-7.2v-37Z" fill="#262b28"/>
+    <path d="M218 167l15 3.375m-15 1 15 3.375" stroke="#9ca59d" stroke-width="1.4"/>
+    <path d="M209 135l21-8.4 31 7v6l-21 8.4-31-7z" fill="#1e2220"/>
+    <path d="M209 135l31 7 21-8.4" stroke="#ff713c" stroke-width="3"/>
+    <path d="M221 94v40l17 3.825 11-4.4v-40Z" fill="#454b47"/>
+    <path d="M238 98v39.825l11-4.4v-40Z" fill="#272c29"/>
+    <path d="M225 97v35m9-33v35" stroke="#9da59d" stroke-width="1.4"/>
+    <path d="M218 88l14-5.6 20 4.5v7l-14 5.6-20-4.5z" fill="#1b1d1d"/>
+    <!-- Shoulder, linkages and tape head -->
+    <path d="M246 83Q259 91 263 119l7 47q1 10-4 11" stroke="#acb4ad" stroke-width="1.6"/>
+    <path d="M225 84l-34-52 17-11 35 51Z" fill="#404641"/>
+    <path d="M216 40l16 24" stroke="#a8aea8"/>
+    <path d="M205 37l-54 37-10-15 52-39Z" fill="#444a46"/>
+    <path d="M158 54l29-21m-23 25 26-19" stroke="#aeb5ae" stroke-width="1.4"/>
+    <use href="#pivot" x="234" y="80"/><use href="#pivot" x="200" y="28"/>
+    <path d="M137 69l-12-14 5-4 14 14Z" fill="#464e48"/>
+    <path d="M113 75l32-17 6 14-36 13Z" fill="#383f3a"/>
+    <use href="#pivot" transform="translate(146 66) scale(.8)"/>
+    <path d="M110 80l12-26" stroke="#ff713c" stroke-width="4"/>
+    <circle cx="128" cy="53" r="9" fill="#202320"/>
+    <circle cx="128" cy="53" r="4" stroke="#bcc2bb"/>
+    <path d="M103 76l8-3 5 1v10l-8 3-5-1Z" fill="#b9beb6"/>
   </g>
 </svg>
