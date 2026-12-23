@@ -43,6 +43,6 @@ function calculate() {
   const time = total > 0 && total < 0.01 ? "<0.01" : hours.format(total);
   result.textContent = time + (time === "1" ? " hour" : " hours") + "   /   " + dollars.format(total * rate).replace(/\.00$/, "");
 }
-estimate.hidden = false;
+estimate.querySelector(".worksheet").hidden = false;
 estimate.addEventListener("input", calculate);
 calculate();
