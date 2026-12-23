@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#ca481c">
-  <path d="M4 4H60L48 17H18V25H48L34 39H4Z"/>
-  <path d="M60 25V60H4L16 47H46V39Z"/>
+  <title>Shotwell Drywall robot</title>
+  <!-- Roller, arm and telescoping mast -->
+  <path d="M2 8h5v5h5v6H7v5H2zM16.75 10.3l12-5.4 3.6 8.2-12 5.4zM40 8l7.5 9.8-7.2 5.5-7.5-9.8zM41 27h10v9h2v7H39v-7h2z"/>
+  <g fill="none" stroke="#ca481c" stroke-width="4.5">
+    <circle cx="15" cy="16" r="4"/>
+    <circle cx="34" cy="7.5" r="5"/>
+    <circle cx="46" cy="23" r="5"/>
+  </g>
+  <!-- Chassis and wheels -->
+  <path d="M20 46h39l3 4v5h-2a9 9 0 0 0-17 0h-7a9 9 0 0 0-17 0h-2v-5z"/>
+  <g fill="none" stroke="#ca481c" stroke-width="4">
+    <circle cx="27.5" cy="57.5" r="4.5"/>
+    <circle cx="51.5" cy="57.5" r="4.5"/>
+  </g>
 </svg>

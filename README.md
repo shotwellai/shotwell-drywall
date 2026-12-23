@@ -6,9 +6,9 @@
 Run `python3 -m http.server 8767 --bind 127.0.0.1` from this directory and visit http://127.0.0.1:8767/. Use a server with byte-range support to test seeking.
 
 ## Media
-- `media/finishing-stable.mp4` is a silent 10.5-second Blender visualization of mesh taping followed by a joint compound pass. Its 252 frames run at 24 fps in H.264 at 1536 × 864. Both shots use fixed cameras with changing daylight. They illustrate the intended workflow. The footage is not a field performance test.
-- `media/room.jpg` is the first frame and `media/share-v4.jpg` is the social preview. The WebP files show the tape and mud tools.
-- `film.js` handles playback and the local worksheet. Reduced motion and data saver require manual playback. Visitors can pause with the corner button or by clicking the video.
-- The worksheet calculates gross labor value from the entered number of joints, minutes saved per joint and loaded hourly rate. The example is hypothetical. The site does not store or send the inputs.
+- `media/finishing-daylight.mp4` is a silent 10.5-second Blender visualization of mesh taping followed by a joint compound pass. Its 252 frames run at 24 fps in H.264 at 1536 × 864. Both shots use fixed cameras. The window light fades and returns as the base makes small wheel adjustments during the taping pass. They illustrate the intended workflow. The footage is not a field performance test.
+- `media/daylight.jpg` is the first frame and `media/share-v5.jpg` is the social preview. The WebP files show the tape and mud tools.
+- `film.js` handles playback and respects reduced motion and data saver settings.
+- `media/floor-plan.svg` illustrates straight runs on a typical hotel floor. It is an example for estimating conversations.
 
 Keep editable Blender scenes and intermediate frames outside the published folder.

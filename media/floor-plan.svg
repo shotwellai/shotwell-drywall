@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 492" fill="none">
+  <title>Typical hotel floor with straight wall runs highlighted</title>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 22V0H22" stroke="#dfdfd8" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 5 0" stroke="#929691" stroke-width="1"/>
+    </pattern>
+    <g id="unit">
+      <!-- Envelope, glazing and entry door -->
+      <path d="M0 0h30m76 0h44M0 0v188h103m37 0h10" stroke="#393d3d" stroke-width="5"/>
+      <path d="M30-2h76v4H30zM68-2v4M140 188v-36a36 36 0 0 0-36 36" stroke="#4c514e" stroke-width="1.4"/>
+      <path d="M140 188v-36" stroke="#393d3d" stroke-width="2.4"/>
+      <path d="M0 114h88v9m0 30v35" stroke="#464846" stroke-width="3.5"/>
+      <path d="M88 124a28 28 0 0 0-28 28h28" stroke="#696d68" stroke-width="1.3"/>
+      <!-- Tub, WC and vanity -->
+      <g stroke="#9da19b" stroke-width="1.4">
+        <rect x="4" y="117" width="28" height="67"/><rect x="7" y="120" width="22" height="61" rx="6"/>
+        <circle cx="18" cy="127" r="1.7"/>
+        <path d="M39 185v-6h18v6zm2-6v-10c0-13 14-13 14 0v10M62 184v-22h23v22z"/>
+        <ellipse cx="73.5" cy="172" rx="8" ry="5"/>
+        <path d="M37 116h21v10H37z" fill="url(#hatch)"/>
+      </g>
+      <path d="M6 13V99M8 195h84" stroke="#e8501d" stroke-width="6"/>
+    </g>
+    <g id="floor">
+      <use href="#unit"/>
+      <use href="#unit" x="150"/>
+      <use href="#unit" x="300"/>
+      <use href="#unit" x="450"/>
+      <path d="M600 0v188" stroke="#393d3d" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="768" height="492" fill="#f0efe9"/>
+  <rect width="768" height="492" fill="url(#grid)"/>
+  <g stroke="#acadA7" stroke-width="1.2">
+    <path d="M35 246H733M84 12v468M234 12v468M384 12v468M534 12v468M684 12v468" stroke-dasharray="10 6 2 6"/>
+    <path d="M72 20h624M72 472h624M58 25v443M710 25v443"/>
+    <path d="M78 26l12-12m138 12 12-12m138 12 12-12m138 12 12-12m138 12 12-12M78 478l12-12m138 12 12-12m138 12 12-12m138 12 12-12m138 12 12-12"/>
+    <path d="M48 33h32m-32 188h32m-32 50h32m-32 188h32M690 33h30m-30 188h30m-30 50h30m-30 188h30"/>
+  </g>
+  <path d="M84 33h600v426H84z" fill="#fcfbf7"/>
+  <use href="#floor" transform="translate(84 33)"/>
+  <use href="#floor" transform="translate(684 459) rotate(180)"/>
+  <path d="M75 246h176m266 0h176" stroke="#838784" stroke-width="1.2" stroke-dasharray="9 6"/>
+  <text fill="#4f534e" font-family="monospace" font-size="15" letter-spacing="3" x="384" y="251" text-anchor="middle">CORRIDOR</text>
+  <g font-family="monospace" font-size="16" fill="#757974" text-anchor="middle">
+    <text x="159" y="94">201</text><text x="309" y="94">202</text><text x="459" y="94">203</text><text x="609" y="94">204</text>
+    <text x="159" y="409">205</text><text x="309" y="409">206</text><text x="459" y="409">207</text><text x="609" y="409">208</text>
+  </g>
+</svg>
