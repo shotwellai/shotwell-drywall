@@ -44,10 +44,9 @@ footer a:hover {color:var(--rust)}
 .btn:hover .down {translate:0 3px}
 .hero {position:relative;isolation:isolate;color:white;background:#202020;height:clamp(49vw,calc(100svh - var(--bar)),56.25vw)}
 video,.hero::after {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-video {display:block;object-fit:cover;object-position:67% 50%}
+video {display:block;pointer-events:none;object-fit:cover;object-position:67% 50%}
 .hero::after {content:"";z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(15,16,16,.88),rgba(20,20,19,.71) 29%,rgba(27,26,23,.59) 46%,rgba(25,25,23,.015) 58%),linear-gradient(0deg,rgba(0,0,0,.44),transparent 16%)}
-.overlay {height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;pointer-events:none}
-.overlay a,#play {pointer-events:auto}
+.overlay {height:100%;display:flex;flex-direction:column;justify-content:center;position:relative}
 .label,.mono {font:500 clamp(12px,.91vw,16px)/1.4 "SFMono-Regular",Consolas,"Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.055em}
 .label {display:flex;align-items:center;gap:13px}
 .label::before {content:"";width:28px;height:3px;background:var(--rust)}
@@ -58,15 +57,19 @@ h2 b {font-weight:inherit;letter-spacing:-.026em;white-space:nowrap}
 h1 span,h2 span {color:var(--accent)}
 .hero-copy p,#contact p,.intro p {font-size:clamp(17px,1.42vw,25px);line-height:1.44;letter-spacing:-.019em}
 .hero-copy p {max-width:min(33vw,24em);text-wrap:balance;color:#faf9f6;text-shadow:0 1px 6px #0002}
+.hero-copy strong {font-weight:600;color:white;white-space:nowrap}
 .hero-copy .btn,#contact .btn {margin-top:clamp(24px,2.2vw,42px)}
-#play svg {fill:currentColor;stroke:none;width:18px;height:18px}
-.playing .play,#play:not(.playing) .pause {display:none}
 .block {padding-block:clamp(76px,8.3vw,154px)}
 h2 {font-size:clamp(48px,5vw,92px);line-height:1.03;margin:.28em 0 0 -.05em}
 #robot h2 span,#job-fit h2 span,#faq h2 span {color:var(--rust)}
 .intro,.questions {display:grid;grid-template-columns:1fr 1fr;gap:7vw}
 .intro {align-items:start;margin-bottom:clamp(42px,4.5vw,82px)}
 .intro p {max-width:32em;text-wrap:pretty;color:var(--muted);margin-top:1.02em}
+.pricing {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;border-top:1px solid var(--rule);margin-top:1.25em;padding-top:1em;font-size:clamp(16px,1.2vw,21px);letter-spacing:-.02em}
+.pricing strong {font-size:1.45em;letter-spacing:-.045em;line-height:1.1}
+.pricing a {display:inline-flex;gap:.45em;align-items:center;font-weight:600;color:var(--rust)}
+.pricing a:hover {text-decoration:underline;text-underline-offset:4px}
+.pricing svg {width:1.25em;height:1.25em}
 details {border-top:1px solid var(--rule)}
 details:last-child {border-bottom:1px solid var(--rule)}
 summary {list-style:none;display:flex;align-items:center;cursor:pointer;letter-spacing:-.036em;font-weight:500;font-size:clamp(19px,1.55vw,28px);padding:1.14em 0;line-height:1.23;gap:16px}
@@ -77,14 +80,13 @@ summary:hover {color:var(--rust)}
 details p,li p,article p,#job-fit p {font-size:clamp(16px,1.18vw,21px);line-height:1.55;color:var(--muted);letter-spacing:-.01em;max-width:42em}
 details p {padding-bottom:1.65em;margin-top:-.5em;padding-right:2em}
 #workflow,#contact {color:var(--paper);background:var(--ink)}
-ol {display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;margin-top:clamp(44px,4.6vw,88px)}
+ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;margin-top:clamp(44px,4.6vw,88px)}
 li {border-top:1px solid #ffffff4a;padding-inline:clamp(28px,3.55vw,75px)}
 li+li {border-left:1px solid #ffffff4a}
 li:first-child {padding-left:0}
 li:last-child {padding-right:0}
 li p {max-width:23em;color:#cccfcf}
-.drawing {width:clamp(135px,13vw,235px);height:auto;stroke-width:1.4;margin:clamp(40px,4.5vw,96px) auto;stroke:#eeeee9}
-.drawing .hot {stroke:var(--accent);stroke-width:2.2}
+.drawing {display:block;width:min(21vw,360px);height:auto;margin:clamp(26px,2.6vw,48px) auto;aspect-ratio:3/2}
 li .mono {color:#ff8858}
 h3 {margin:.48em 0 .43em;font-size:clamp(26px,2.25vw,42px);line-height:1.12;letter-spacing:-.043em;font-weight:500}
 .questions {grid-template-columns:2fr 3fr;border-top:1px solid var(--rule)}
@@ -135,11 +137,11 @@ footer a:last-child {gap:12px;font-size:15px;font-weight:500}
   h2 {font-size:clamp(36px,9.4vw,54px);margin-top:.45em}
   summary {padding-block:23px;font-size:19px}
   details p {padding-right:0}
-  li,li:last-child {display:grid;grid-template-columns:1fr min(24vw,140px);grid-template-rows:auto auto 1fr;column-gap:10px;padding:30px 0}
+  li,li:last-child {padding:0 0 34px}
   li:last-child {padding-bottom:0}
   li+li {border-left:0}
-  li p {max-width:none;grid-column:1/-1;margin-top:12px}
-  .drawing {grid-area:1/2/3/3;align-self:center;width:100%;margin:auto}
+  li p {max-width:none;margin-top:12px}
+  .drawing {width:min(84%,300px);margin:28px auto}
   h3 {margin-bottom:0;margin-top:10px}
   .questions h2 {margin-bottom:34px}
   #contact::before {inset:0;background:linear-gradient(90deg,#101112f5,#101112ac 70%,#10111277),url('./media/mesh.webp') 30% center/cover}
@@ -173,14 +175,6 @@ footer a:last-child {gap:12px;font-size:15px;font-weight:500}
   * {transition:none!important}
 }
 
-/* Keep the film unobstructed, with a single accessible pause toggle. */
-#play,.watch {position:absolute;right:0;bottom:24px;color:white;background:#14141499;border-radius:50%;display:grid;place-items:center;width:44px;height:44px;transition:opacity .18s}
-.watch {width:auto;border-radius:4px;padding:0 1em}
-video {cursor:pointer}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  #play.playing:not(:focus-visible) {opacity:0}
-  .hero:hover #play.playing {opacity:.87}
-}
 .heads {display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,3.2vw,65px)}
 .heads img {display:block;width:100%;height:auto;border-radius:4px;margin-bottom:clamp(22px,2.3vw,42px)}
 .heads p {max-width:33em}
@@ -189,7 +183,6 @@ video {cursor:pointer}
 #job-fit {display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
 #job-fit p {margin-top:1.45em;max-width:26em}
 @media(max-width:760px) {
-  #play {bottom:10px}
   .heads,#job-fit {grid-template-columns:1fr;gap:42px}
   .heads p,#job-fit p {max-width:none}
   #job-fit {gap:20px}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke-linejoin="round">
+  <title>Work progressing up through three floors of repeating rooms</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 5 0" stroke="#939a92"/>
+    </pattern>
+    <g id="bay" stroke-width="1.3">
+      <path d="M0 0h54v42H0z" fill="#232624" stroke="#cfd3ca"/>
+      <path d="M0 0h54v27H23L0 42z" fill="currentColor" fill-opacity=".13" stroke="#949a93"/>
+      <path d="M0 15 23 0v27L0 42Z" fill="#292d2a" stroke="#9a9f98"/>
+      <path d="M0 0h4v40l-4 2zM29 27V5h13v22" stroke="#d8dbd4" fill="#1b1d1d"/>
+      <path d="M15 7v24M48 1v25" stroke="currentColor" stroke-width="2.8"/>
+    </g>
+    <g id="window" stroke="#c1c6be" stroke-width="1.25">
+      <path d="M0 0h24v24H0z" fill="#1b1d1d"/>
+      <path d="M3 0v21h21M13 0v21M0 24l3-3"/>
+      <path d="M5 12l6-6m5 10 5-5" stroke="#777e78"/>
+    </g>
+    <g id="level" stroke="#e2e4dc" stroke-width="1.6">
+      <g transform="matrix(1 .32 0 1 35 39)">
+        <use href="#bay"/><use href="#bay" x="54"/><use href="#bay" x="108"/>
+        <path d="M0 42h162v5H0z" fill="url(#hatch)"/>
+      </g>
+      <g transform="matrix(1 -.32 0 1 197 90.84)">
+        <path d="M0 0h99v42H0z" fill="#343835"/>
+        <use href="#window" x="7" y="8"/><use href="#window" x="38" y="8"/><use href="#window" x="69" y="8"/>
+        <path d="M0 42h99v5H0z" fill="#888f87"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M6 172l202 65M166 235l161-52M12 192l147-47m106 26 73 23M35 20v181M197 76v162M296 38v182" stroke="#666c68" stroke-dasharray="9 5 2 5"/>
+  <use href="#level" y="94" color="#878c84"/>
+  <use href="#level" y="47" color="#ff713c"/>
+  <use href="#level" color="#878c84"/>
+  <!-- Roof, parapet and service shafts -->
+  <g stroke="#dedfd8" stroke-width="1.5">
+    <path d="M35 34 134 2.32l162 51.84-99 31.68z" fill="#333834"/>
+    <path d="M35 34v5l162 51.84 99-31.68v-5l-99 31.68z" fill="#838981"/>
+    <path d="M48 34 134 6.5l149 47.7-86 27.5zM134 6.5v6L57 37m77-24.5 140 44.8M97 50l78-25m-29 41 78-25" stroke="#959c95" stroke-width="1.1"/>
+    <path d="M110 31v-9l26-8 33 10.5v9l-26 8z" fill="#414641"/>
+    <path d="M110 22l33 10.5 26-8m-26 8v9m-27-14 22 7" stroke="#b6bcb4"/>
+  </g>
+  <!-- Active floor and upward handoff -->
+  <path d="M35 130l162 51.84 99-31.68" stroke="#ff713c" stroke-width="4"/>
+  <path d="M304 58h39m-39 47h39m-39 47h39m-39 47h39" stroke="#8e968e"/>
+  <path d="M323 190v-28m-8 9 8-9 8 9" stroke="#bec4bc" stroke-width="2"/>
+  <path d="M323 143v-28m-8 9 8-9 8 9" stroke="#ff713c" stroke-width="3.5"/>
+  <path d="M323 96V68m-8 9 8-9 8 9" stroke="#bec4bc" stroke-width="2"/>
+</svg>

@@ -6,9 +6,9 @@
 Run `python3 -m http.server 8767 --bind 127.0.0.1` from this directory and visit http://127.0.0.1:8767/. Use a server with byte-range support to test seeking.
 
 ## Media
-- `media/finishing-daylight.mp4` is a silent 10.5-second Blender visualization of mesh taping followed by a joint compound pass. Its 252 frames run at 24 fps in H.264 at 1536 × 864. Both shots use fixed cameras. The window light fades and returns as the base makes small wheel adjustments during the taping pass. They illustrate the intended workflow. The footage is not a field performance test.
-- `media/daylight.jpg` is the first frame and `media/share-v5.jpg` is the social preview. The WebP files show the tape and mud tools.
-- `film.js` handles playback and respects reduced motion and data saver settings.
+- `media/finishing-jobsite.mp4` is a silent 10.5-second Blender visualization of mesh taping followed by a joint compound pass. Its 252 frames run at 24 fps in H.264 at 1536 × 864. Both shots use fixed cameras. The window light fades and returns as the base makes small wheel adjustments during the taping pass. They illustrate the intended workflow. The footage is not a field performance test.
+- `media/jobsite.jpg` is the first frame and `media/share-v6.jpg` is the social preview. The WebP files show the tape and mud tools.
+- `film.js` loops the muted background film without controls. Reduced motion and data saver settings keep the still image in place.
 - `media/floor-plan.svg` illustrates straight runs on a typical hotel floor. It is an example for estimating conversations.
 
 Keep editable Blender scenes and intermediate frames outside the published folder.
