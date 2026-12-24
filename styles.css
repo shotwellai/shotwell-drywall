@@ -80,13 +80,9 @@ summary:hover {color:var(--rust)}
 details p,li p,article p,#job-fit p {font-size:clamp(16px,1.18vw,21px);line-height:1.55;color:var(--muted);letter-spacing:-.01em;max-width:42em}
 details p {padding-bottom:1.65em;margin-top:-.5em;padding-right:2em}
 #workflow,#contact {color:var(--paper);background:var(--ink)}
-ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;margin-top:clamp(44px,4.6vw,88px)}
-li {border-top:1px solid #ffffff4a;padding-inline:clamp(28px,3.55vw,75px)}
-li+li {border-left:1px solid #ffffff4a}
-li:first-child {padding-left:0}
-li:last-child {padding-right:0}
+ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.55vw,48px);padding:0;list-style:none;margin-top:clamp(40px,4.2vw,80px)}
 li p {max-width:23em;color:#cccfcf}
-.drawing {display:block;width:min(21vw,360px);height:auto;margin:clamp(26px,2.6vw,48px) auto;aspect-ratio:3/2}
+.crew-scene {display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:4px;margin-bottom:clamp(21px,2vw,36px)}
 li .mono {color:#ff8858}
 h3 {margin:.48em 0 .43em;font-size:clamp(26px,2.25vw,42px);line-height:1.12;letter-spacing:-.043em;font-weight:500}
 .questions {grid-template-columns:2fr 3fr;border-top:1px solid var(--rule)}
@@ -115,7 +111,6 @@ footer a:last-child {gap:12px;font-size:15px;font-weight:500}
   .intro,.questions {grid-template-columns:2fr 3fr;gap:36px}
   .intro p {margin-top:.8em}
   #contact p {max-width:43vw}
-  li {padding-inline:20px}
 }
 @media (max-width:760px) {
   :root {--bar:66px;--gutter:6vw}
@@ -137,11 +132,9 @@ footer a:last-child {gap:12px;font-size:15px;font-weight:500}
   h2 {font-size:clamp(36px,9.4vw,54px);margin-top:.45em}
   summary {padding-block:23px;font-size:19px}
   details p {padding-right:0}
-  li,li:last-child {padding:0 0 34px}
-  li:last-child {padding-bottom:0}
-  li+li {border-left:0}
+  li+li {margin-top:44px}
   li p {max-width:none;margin-top:12px}
-  .drawing {width:min(84%,300px);margin:28px auto}
+  .crew-scene {margin-bottom:22px}
   h3 {margin-bottom:0;margin-top:10px}
   .questions h2 {margin-bottom:34px}
   #contact::before {inset:0;background:linear-gradient(90deg,#101112f5,#101112ac 70%,#10111277),url('./media/mesh.webp') 30% center/cover}

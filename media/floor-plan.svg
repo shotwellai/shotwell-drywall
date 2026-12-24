@@ -22,7 +22,7 @@
         <ellipse cx="73.5" cy="172" rx="8" ry="5"/>
         <path d="M37 116h21v10H37z" fill="url(#hatch)"/>
       </g>
-      <path d="M6 13V99M8 195h84" stroke="#e8501d" stroke-width="6"/>
+      <path d="M7 12V96M143 12V140M13 107H78M8 195H94" stroke="#e8501d" stroke-width="6"/>
     </g>
     <g id="floor">
       <use href="#unit"/>
