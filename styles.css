@@ -42,7 +42,7 @@ footer a:hover {color:var(--rust)}
 .orange:hover {background:#ff8053}
 .btn:hover .ne {translate:2px -2px}
 .btn:hover .down {translate:0 3px}
-.hero {position:relative;isolation:isolate;color:white;background:#202020;height:clamp(49vw,calc(100svh - var(--bar)),56.25vw)}
+.hero {position:relative;isolation:isolate;color:white;background:#202020;height:clamp(51vw,calc(100svh - var(--bar)),56.25vw)}
 video,.hero::after {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 video {display:block;pointer-events:none;object-fit:cover;object-position:67% 50%}
 .hero::after {content:"";z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(15,16,16,.88),rgba(20,20,19,.71) 29%,rgba(27,26,23,.59) 46%,rgba(25,25,23,.015) 58%),linear-gradient(0deg,rgba(0,0,0,.44),transparent 16%)}
@@ -119,7 +119,7 @@ footer a:last-child {gap:12px;font-size:15px;font-weight:500}
   .bar .btn {font-size:13px;margin-left:auto;gap:8px;padding-inline:13px}
   .hero {--film:clamp(360px,99vw,515px);height:auto;background:#212221;padding-bottom:16px}
   .hero-copy {padding:46px 0 calc(var(--film) - 32px)}
-  video {height:var(--film);top:auto;bottom:16px;object-position:85% 50%}
+  video {height:var(--film);top:auto;bottom:16px;object-position:78% 50%}
   .hero::after {top:auto;height:calc(var(--film) + 18px);background:linear-gradient(#212221 1%,rgba(33,34,33,.76) 5%,transparent 19%,transparent 78%,#212221 96%),linear-gradient(105deg,#212221 0%,transparent 36%)}
   h1 {font-size:clamp(26px,8.63vw,58px);margin:.42em 0 .37em -.05em}
   .hero-copy p {text-wrap:pretty;max-width:25em;font-size:17px}
